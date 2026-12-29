@@ -1,0 +1,46 @@
+import CoreMotion
+import Foundation
+
+/// Abstraction over headphone motion so view models stay testable.
+protocol HeadMotionProviding: AnyObject {
+    var authorizationDenied: Bool { get }
+    var isAvailable: Bool { get }
+    func start(onPose: @escaping @Sendable (HeadPose) -> Void,
+               onConnection: @escaping @Sendable (Bool) -> Void,
+               onError: @escaping @Sendable (Error) -> Void)
+    func stop()
+}
+
+final class HeadMotionService: NSObject, HeadMotionProviding, CMHeadphoneMotionManagerDelegate {
+    private let manager = CMHeadphoneMotionManager()
+    private var onConnection: (@Sendable (Bool) -> Void)?
+
+    var authorizationDenied: Bool {
+        let s = CMHeadphoneMotionManager.authorizationStatus()
+        return s == .denied || s == .restricted
+    }
+
+    var isAvailable: Bool { manager.isDeviceMotionAvailable }
+
+    func start(onPose: @escaping @Sendable (HeadPose) -> Void,
+               onConnection: @escaping @Sendable (Bool) -> Void,
+               onError: @escaping @Sendable (Error) -> Void) {
+        self.onConnection = onConnection
+        manager.delegate = self
+        manager.startDeviceMotionUpdates(to: .main) { motion, error in
+            if let error { onError(error); return }
+            guard let motion else { return }
+            let a = motion.attitude
+            onPose(HeadPose(pitch: a.pitch, roll: a.roll, yaw: a.yaw, time: motion.timestamp))
+        }
+    }
+
+    func stop() {
+        manager.stopDeviceMotionUpdates()
+        manager.delegate = nil
+        onConnection = nil
+    }
+
+    func headphoneMotionManagerDidConnect(_ manager: CMHeadphoneMotionManager) { onConnection?(true) }
+    func headphoneMotionManagerDidDisconnect(_ manager: CMHeadphoneMotionManager) { onConnection?(false) }
+}
