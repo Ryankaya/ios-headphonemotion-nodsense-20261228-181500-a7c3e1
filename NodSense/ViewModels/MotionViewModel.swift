@@ -64,7 +64,7 @@ final class MotionViewModel: ObservableObject {
     }
 
     var diagnostics: String {
-        "Permission: \(service.authorizationDescription) · sensor available: \(service.isAvailable ? "yes" : "no") · connected: \(headphonesConnected ? "yes" : "no") · samples: \(sampleCount)"
+        "Permission: \(service.authorizationDescription) · sensor available: \(service.isAvailable ? "yes" : "no") · connected: \(headphonesConnected ? "yes" : "no") · samples: \(sampleCount)\nAudio output: \(service.audioOutputName.isEmpty ? "none" : service.audioOutputName)"
     }
 
     func stop() {

@@ -1,3 +1,4 @@
+import AVFoundation
 import CoreMotion
 import Foundation
 
@@ -6,6 +7,7 @@ protocol HeadMotionProviding: AnyObject {
     var authorizationDenied: Bool { get }
     var isAvailable: Bool { get }
     var authorizationDescription: String { get }
+    var audioOutputName: String { get }
     func start(onPose: @escaping @Sendable (HeadPose) -> Void,
                onConnection: @escaping @Sendable (Bool) -> Void,
                onError: @escaping @Sendable (Error) -> Void)
@@ -23,6 +25,10 @@ final class HeadMotionService: NSObject, HeadMotionProviding, CMHeadphoneMotionM
 
     var isAvailable: Bool { manager.isDeviceMotionAvailable }
 
+    var audioOutputName: String {
+        AVAudioSession.sharedInstance().currentRoute.outputs.map { "\($0.portName) (\($0.portType.rawValue))" }.joined(separator: ", ")
+    }
+
     var authorizationDescription: String {
         switch CMHeadphoneMotionManager.authorizationStatus() {
         case .notDetermined: return "not asked yet"
@@ -37,6 +43,10 @@ final class HeadMotionService: NSObject, HeadMotionProviding, CMHeadphoneMotionM
                onConnection: @escaping @Sendable (Bool) -> Void,
                onError: @escaping @Sendable (Error) -> Void) {
         self.onConnection = onConnection
+        // Make the headphones the live audio route; mixWithOthers keeps other audio untouched.
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? session.setActive(true)
         manager.delegate = self
         manager.startDeviceMotionUpdates(to: .main) { motion, error in
             if let error { onError(error); return }
