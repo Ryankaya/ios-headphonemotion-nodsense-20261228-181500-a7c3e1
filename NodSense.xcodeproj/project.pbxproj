@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -35,7 +35,7 @@
 		2A28093D1B02BCC484EFC6EE /* HeadMotionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadMotionService.swift; sourceTree = "<group>"; };
 		2EDE4A5427F046FA5E95F691 /* NodSenseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodSenseApp.swift; sourceTree = "<group>"; };
 		41022748FB04477ED9B141D6 /* AnswerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerView.swift; sourceTree = "<group>"; };
-		4FD5016B0C408DC988F64205 /* NodSense.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NodSense.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4FD5016B0C408DC988F64205 /* NodSense.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NodSense.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		53B9E801A5B4125DE7CBD1BC /* HeadPose.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadPose.swift; sourceTree = "<group>"; };
 		5A5A2B6F8040ED6392088940 /* MotionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionViewModel.swift; sourceTree = "<group>"; };
 		5E45190D5B1870FBE6D99E1C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -156,11 +156,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1500;
-				TargetAttributes = {
-					15EB5E661C20C802AE1832AC = {
-						DevelopmentTeam = "";
-					};
-				};
 			};
 			buildConfigurationList = 978F6A253298DABEED13BAA7 /* Build configuration list for PBXProject "NodSense" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -172,7 +167,6 @@
 			);
 			mainGroup = 6DC5F6FE6BEAA377AF5D1748;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -290,7 +284,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = NodSense/NodSense.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = N3X2H33TR7;
 				INFOPLIST_FILE = NodSense/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -310,7 +304,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = NodSense/NodSense.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = N3X2H33TR7;
 				INFOPLIST_FILE = NodSense/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

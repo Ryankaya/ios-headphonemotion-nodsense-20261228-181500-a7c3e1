@@ -73,6 +73,7 @@ struct LiveView: View {
             .buttonStyle(.bordered).controlSize(.large)
             .disabled(motion.state != .streaming)
 
+            Text(motion.diagnostics).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
             if let msg = motion.errorMessage {
                 Text(msg).font(.footnote).foregroundStyle(.red)
             }

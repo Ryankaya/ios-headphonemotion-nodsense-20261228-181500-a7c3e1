@@ -5,6 +5,7 @@ import Foundation
 protocol HeadMotionProviding: AnyObject {
     var authorizationDenied: Bool { get }
     var isAvailable: Bool { get }
+    var authorizationDescription: String { get }
     func start(onPose: @escaping @Sendable (HeadPose) -> Void,
                onConnection: @escaping @Sendable (Bool) -> Void,
                onError: @escaping @Sendable (Error) -> Void)
@@ -21,6 +22,16 @@ final class HeadMotionService: NSObject, HeadMotionProviding, CMHeadphoneMotionM
     }
 
     var isAvailable: Bool { manager.isDeviceMotionAvailable }
+
+    var authorizationDescription: String {
+        switch CMHeadphoneMotionManager.authorizationStatus() {
+        case .notDetermined: return "not asked yet"
+        case .restricted: return "restricted"
+        case .denied: return "denied"
+        case .authorized: return "allowed"
+        @unknown default: return "unknown"
+        }
+    }
 
     func start(onPose: @escaping @Sendable (HeadPose) -> Void,
                onConnection: @escaping @Sendable (Bool) -> Void,
